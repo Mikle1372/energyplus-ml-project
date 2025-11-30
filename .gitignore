@@ -65,3 +65,7 @@ sqlite.err
 *.cert
 config.json
 secrets.yaml
+energyplus-ml/
+__pycache__/
+*.pyc
+.pytest_cache/
