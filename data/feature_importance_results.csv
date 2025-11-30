@@ -1,0 +1,8 @@
+feature,importance
+building_type_encoded,0.35977453563190387
+has_pumps,0.35103916403030994
+has_daylighting,0.2092990325218343
+zones,0.07988726781595194
+has_cooling,0.0
+has_ice_storage,0.0
+hvac_system_encoded,0.0

@@ -1,0 +1,67 @@
+# EnergyPlus временные файлы
+parametric_simulations/
+simple_simulations/
+idf_simulations/
+simulation_results/
+correct_results/
+ml_simulations/
+test_conversion/
+
+# Временные модели
+simple_models/
+simple_idf_models/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+
+# Большие файлы данных (если появятся)
+*.h5
+*.hdf5
+*.sqlite
+
+# EnergyPlus выходные файлы (кроме основных результатов)
+*.audit
+*.bnd
+*.dxf
+*.eio
+*.end
+*.err
+*.eso
+*.mdd
+*.mtd
+*.mtr
+*.rdd
+*.shd
+*.sql
+eplustbl.htm
+sqlite.err
+
+# Конфиденциальные данные
+*.key
+*.pem
+*.cert
+config.json
+secrets.yaml

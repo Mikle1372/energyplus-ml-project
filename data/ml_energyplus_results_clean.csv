@@ -1,0 +1,16 @@
+model,total_energy,data_points
+5ZoneCAV_MaxTemp.idf,80658492911.82661,36
+5ZoneBranchSupplyPumps.idf,6082321241.825269,52
+5ZoneAirCooled_AirBoundaries_Daylighting.idf,203718976698.27927,4536
+5ZoneCoolingPanelBaseboardAuto.idf,24444005190.342297,89
+5ZoneElectricBaseboard.idf,76349910911.39565,84
+5ZoneAirCooled_VAVBoxMinAirFlowTurnDown.idf,50552144899.43178,290
+5ZoneWaterCooled_MultizoneAverageRHControl.idf,7154651599.879073,52
+5ZoneIceStorage.idf,103701741411.82344,2246
+1ZoneUncontrolled3SurfaceZone.idf,82892278153.0,35241
+1ZoneUncontrolledFourAlgorithms.idf,4019087905.0,1449
+RefrigeratedWarehouse.idf,124619422004.63657,34
+5ZoneBranchSupplyPumps.idf,6082321241.825269,52
+5ZoneCoolingPanelBaseboardAuto.idf,24444005190.342297,89
+5ZoneElectricBaseboard.idf,76349910911.39565,84
+5ZoneAirCooled_VAVBoxMinAirFlowTurnDown.idf,50552144899.43178,290
