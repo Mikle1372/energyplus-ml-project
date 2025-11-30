@@ -13,14 +13,14 @@
 
 ### Структура проекта:
 
-energyplus-ml-project/
-├── scripts/ # Рабочие скрипты пайплайна
-├── data/ # Результаты симуляций
-├── models/ # Обученная ML модель
-├── visualizations/ # Графики анализа
-├── reports/ # Отчеты и дашборд
-├── working_models/ # 114 готовых IDF моделей
-└── building_models/ # 224 параметрических OSM моделей
+    energyplus-ml-project/
+    ├── scripts/ # Рабочие скрипты пайплайна
+    ├── data/ # Результаты симуляций
+    ├── models/ # Обученная ML модель
+    ├── visualizations/ # Графики анализа
+    ├── reports/ # Отчеты и дашборд
+    ├── working_models/ # 114 готовых IDF моделей
+    └── building_models/ # 224 параметрических OSM моделей
 
 ## 🚀 Быстрый старт
 
