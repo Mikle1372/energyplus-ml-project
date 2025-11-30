@@ -1,0 +1,412 @@
+
+OS:Version,
+  {75a02458-0f79-4707-8c0c-b21064b46b16}, !- Handle
+  3.10.0;                                 !- Version Identifier
+
+OS:Material,
+  {fc99c24a-8b74-4828-b2c2-d6fe82873223}, !- Handle
+  Insulation_Medium,                      !- Name
+  Smooth,                                 !- Roughness
+  0.1,                                    !- Thickness {m}
+  3,                                      !- Conductivity {W/m-K}
+  0.1,                                    !- Density {kg/m3}
+  1400;                                   !- Specific Heat {J/kg-K}
+
+OS:Construction,
+  {e7d5df28-f770-4dab-828b-c999b2ed35a5}, !- Handle
+  Exterior Wall,                          !- Name
+  ,                                       !- Surface Rendering Name
+  {fc99c24a-8b74-4828-b2c2-d6fe82873223}; !- Layer 1
+
+OS:ThermalZone,
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- Handle
+  Office Zone,                            !- Name
+  ,                                       !- Multiplier
+  ,                                       !- Ceiling Height {m}
+  ,                                       !- Volume {m3}
+  ,                                       !- Floor Area {m2}
+  ,                                       !- Zone Inside Convection Algorithm
+  ,                                       !- Zone Outside Convection Algorithm
+  ,                                       !- Zone Conditioning Equipment List Name
+  {52fd5da0-1d5f-4129-bb61-4a4f9b678b6f}, !- Zone Air Inlet Port List
+  {6c96ec1c-dd48-4d27-bccc-5b25bcf226d9}, !- Zone Air Exhaust Port List
+  {f17b49bc-e154-42b5-9c7d-f9255c538285}, !- Zone Air Node Name
+  {94dc9255-f92e-4d60-88bf-5b2b148a12af}, !- Zone Return Air Port List
+  ,                                       !- Primary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Primary Daylighting Control
+  ,                                       !- Secondary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Secondary Daylighting Control
+  ,                                       !- Illuminance Map Name
+  ,                                       !- Group Rendering Name
+  {98edb81c-148d-4839-8452-1cf4bd9778d6}, !- Thermostat Name
+  No;                                     !- Use Ideal Air Loads
+
+OS:Node,
+  {e5648deb-934a-41e4-8f54-963c63cbce02}, !- Handle
+  Node 1,                                 !- Name
+  {f17b49bc-e154-42b5-9c7d-f9255c538285}, !- Inlet Port
+  ;                                       !- Outlet Port
+
+OS:Connection,
+  {f17b49bc-e154-42b5-9c7d-f9255c538285}, !- Handle
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- Source Object
+  11,                                     !- Outlet Port
+  {e5648deb-934a-41e4-8f54-963c63cbce02}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:PortList,
+  {52fd5da0-1d5f-4129-bb61-4a4f9b678b6f}, !- Handle
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- HVAC Component
+  {5126abec-215a-4ab1-959e-3546ea32fcfd}; !- Port 1
+
+OS:PortList,
+  {6c96ec1c-dd48-4d27-bccc-5b25bcf226d9}, !- Handle
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- HVAC Component
+  {a02aefc3-7789-4f98-a2ef-f775f78312c5}; !- Port 1
+
+OS:PortList,
+  {94dc9255-f92e-4d60-88bf-5b2b148a12af}, !- Handle
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}; !- HVAC Component
+
+OS:Sizing:Zone,
+  {ff68ddae-fea8-4087-b032-3a9526462d77}, !- Handle
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- Zone or ZoneList Name
+  SupplyAirTemperature,                   !- Zone Cooling Design Supply Air Temperature Input Method
+  14,                                     !- Zone Cooling Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+  SupplyAirTemperature,                   !- Zone Heating Design Supply Air Temperature Input Method
+  40,                                     !- Zone Heating Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+  0.0085,                                 !- Zone Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  0.008,                                  !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Zone Heating Sizing Factor
+  ,                                       !- Zone Cooling Sizing Factor
+  DesignDay,                              !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Cooling Minimum Air Flow {m3/s}
+  ,                                       !- Cooling Minimum Air Flow Fraction
+  DesignDay,                              !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Heating Maximum Air Flow {m3/s}
+  ,                                       !- Heating Maximum Air Flow Fraction
+  No,                                     !- Account for Dedicated Outdoor Air System
+  NeutralSupplyAir,                       !- Dedicated Outdoor Air System Control Strategy
+  autosize,                               !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+  autosize,                               !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+  Sensible Load Only No Latent Load,      !- Zone Load Sizing Method
+  HumidityRatioDifference,                !- Zone Latent Cooling Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Dehumidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005,                                  !- Zone Cooling Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+  HumidityRatioDifference,                !- Zone Latent Heating Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Humidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005,                                  !- Zone Humidification Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+  ,                                       !- Zone Humidistat Dehumidification Set Point Schedule Name
+  ,                                       !- Zone Humidistat Humidification Set Point Schedule Name
+  ,                                       !- Design Zone Air Distribution Effectiveness in Cooling Mode
+  ,                                       !- Design Zone Air Distribution Effectiveness in Heating Mode
+  ,                                       !- Design Zone Secondary Recirculation Fraction {dimensionless}
+  ,                                       !- Design Minimum Zone Ventilation Efficiency {dimensionless}
+  Coincident;                             !- Sizing Option
+
+OS:ZoneHVAC:EquipmentList,
+  {d20a2902-7dcd-4040-a365-58a655c9ec6a}, !- Handle
+  Zone HVAC Equipment List 1,             !- Name
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}, !- Thermal Zone
+  ,                                       !- Load Distribution Scheme
+  {b601a766-d30b-4b47-8b1b-64d3825795e3}, !- Zone Equipment 1
+  1,                                      !- Zone Equipment Cooling Sequence 1
+  1,                                      !- Zone Equipment Heating or No-Load Sequence 1
+  ,                                       !- Zone Equipment Sequential Cooling Fraction Schedule Name 1
+  ;                                       !- Zone Equipment Sequential Heating Fraction Schedule Name 1
+
+OS:Space,
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Handle
+  Space 1,                                !- Name
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  ,                                       !- X Origin {m}
+  ,                                       !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  ,                                       !- Building Story Name
+  {b691b484-c27a-4cb8-b645-1a91d06d1322}; !- Thermal Zone Name
+
+OS:Surface,
+  {4ac69d5c-095b-4466-aeff-9f7078159633}, !- Handle
+  Surface 1,                              !- Name
+  Wall,                                   !- Surface Type
+  {e7d5df28-f770-4dab-828b-c999b2ed35a5}, !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  8.16496580927726, 0, 0,                 !- X,Y,Z Vertex 2 {m}
+  8.16496580927726, 0, 3,                 !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {bd6b7d4b-94ab-4081-8e21-03fb6c190685}, !- Handle
+  Surface 2,                              !- Name
+  Wall,                                   !- Surface Type
+  {e7d5df28-f770-4dab-828b-c999b2ed35a5}, !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 12.2474487139159, 0,                 !- X,Y,Z Vertex 1 {m}
+  8.16496580927726, 12.2474487139159, 0,  !- X,Y,Z Vertex 2 {m}
+  8.16496580927726, 12.2474487139159, 3,  !- X,Y,Z Vertex 3 {m}
+  0, 12.2474487139159, 3;                 !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {a4cd8c4b-3394-4de9-8ace-0946274e97f9}, !- Handle
+  Surface 3,                              !- Name
+  Wall,                                   !- Surface Type
+  {e7d5df28-f770-4dab-828b-c999b2ed35a5}, !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  8.16496580927726, 0, 0,                 !- X,Y,Z Vertex 1 {m}
+  8.16496580927726, 12.2474487139159, 0,  !- X,Y,Z Vertex 2 {m}
+  8.16496580927726, 12.2474487139159, 3,  !- X,Y,Z Vertex 3 {m}
+  8.16496580927726, 0, 3;                 !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {dcaacbd0-9353-40d2-9ad1-005abdd4f60b}, !- Handle
+  Surface 4,                              !- Name
+  Wall,                                   !- Surface Type
+  {e7d5df28-f770-4dab-828b-c999b2ed35a5}, !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  0, 12.2474487139159, 0,                 !- X,Y,Z Vertex 2 {m}
+  0, 12.2474487139159, 3,                 !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {ea82824d-3145-47af-823a-4f81f476f66b}, !- Handle
+  Surface 5,                              !- Name
+  Floor,                                  !- Surface Type
+  ,                                       !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Ground,                                 !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  8.16496580927726, 0, 0,                 !- X,Y,Z Vertex 2 {m}
+  8.16496580927726, 12.2474487139159, 0,  !- X,Y,Z Vertex 3 {m}
+  0, 12.2474487139159, 0;                 !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {05d4321d-60f5-4c1e-a6a5-8b3b13446ab1}, !- Handle
+  Surface 6,                              !- Name
+  RoofCeiling,                            !- Surface Type
+  ,                                       !- Construction Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 3,                                !- X,Y,Z Vertex 1 {m}
+  8.16496580927726, 0, 3,                 !- X,Y,Z Vertex 2 {m}
+  8.16496580927726, 12.2474487139159, 3,  !- X,Y,Z Vertex 3 {m}
+  0, 12.2474487139159, 3;                 !- X,Y,Z Vertex 4 {m}
+
+OS:Construction,
+  {e8c47ace-13a7-4eb1-8131-0ec5ec482117}, !- Handle
+  Double Pane Window,                     !- Name
+  ;                                       !- Surface Rendering Name
+
+OS:People:Definition,
+  {b9adb7b3-ef83-4e12-be24-73db4b43265a}, !- Handle
+  People Definition 1,                    !- Name
+  People/Area,                            !- Number of People Calculation Method
+  ,                                       !- Number of People {people}
+  0.05,                                   !- People per Space Floor Area {person/m2}
+  ,                                       !- Space Floor Area per Person {m2/person}
+  0.3;                                    !- Fraction Radiant
+
+OS:People,
+  {4359f86b-0874-4d79-bbf9-4d2b4c139ced}, !- Handle
+  People 1,                               !- Name
+  {b9adb7b3-ef83-4e12-be24-73db4b43265a}, !- People Definition Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space or SpaceType Name
+  ,                                       !- Number of People Schedule Name
+  ,                                       !- Activity Level Schedule Name
+  ,                                       !- Surface Name/Angle Factor List Name
+  ,                                       !- Work Efficiency Schedule Name
+  ,                                       !- Clothing Insulation Schedule Name
+  ,                                       !- Air Velocity Schedule Name
+  1;                                      !- Multiplier
+
+OS:Lights:Definition,
+  {e5496365-8088-47b4-bdf9-06cd1af51dbe}, !- Handle
+  Lights Definition 1,                    !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Lighting Level {W}
+  10,                                     !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:Lights,
+  {f9bbf847-30c9-4f62-a744-ca100fedbe91}, !- Handle
+  Lights 1,                               !- Name
+  {e5496365-8088-47b4-bdf9-06cd1af51dbe}, !- Lights Definition Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  1,                                      !- Fraction Replaceable
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:ElectricEquipment:Definition,
+  {c5a5247a-93d8-4bd0-8d8e-f56695ec2eb5}, !- Handle
+  Electric Equipment Definition 1,        !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Design Level {W}
+  8,                                      !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:ElectricEquipment,
+  {be255189-aafb-4362-939b-7154d65b485d}, !- Handle
+  Electric Equipment 1,                   !- Name
+  {c5a5247a-93d8-4bd0-8d8e-f56695ec2eb5}, !- Electric Equipment Definition Name
+  {8c1e6cc5-337e-4df3-bdd0-854267498740}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:ZoneHVAC:IdealLoadsAirSystem,
+  {b601a766-d30b-4b47-8b1b-64d3825795e3}, !- Handle
+  Zone HVAC Ideal Loads Air System 1,     !- Name
+  ,                                       !- Availability Schedule Name
+  {42394527-2565-482a-a507-a0030deb178c}, !- Zone Supply Air Node Name
+  {200afdca-20a8-47c1-9fbe-d94c32623999}, !- Zone Exhaust Air Node Name
+  ,                                       !- Maximum Heating Supply Air Temperature {C}
+  ,                                       !- Minimum Cooling Supply Air Temperature {C}
+  ,                                       !- Maximum Heating Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Minimum Cooling Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Heating Limit
+  ,                                       !- Maximum Heating Air Flow Rate {m3/s}
+  ,                                       !- Maximum Sensible Heating Capacity {W}
+  ,                                       !- Cooling Limit
+  ,                                       !- Maximum Cooling Air Flow Rate {m3/s}
+  ,                                       !- Maximum Total Cooling Capacity {W}
+  ,                                       !- Heating Availability Schedule Name
+  ,                                       !- Cooling Availability Schedule Name
+  ,                                       !- Dehumidification Control Type
+  ,                                       !- Cooling Sensible Heat Ratio {dimensionless}
+  ,                                       !- Humidification Control Type
+  ,                                       !- Design Specification Outdoor Air Object Name
+  ,                                       !- Demand Controlled Ventilation Type
+  ,                                       !- Outdoor Air Economizer Type
+  ,                                       !- Heat Recovery Type
+  ,                                       !- Sensible Heat Recovery Effectiveness {dimensionless}
+  ;                                       !- Latent Heat Recovery Effectiveness {dimensionless}
+
+OS:Node,
+  {43a5c89b-5a12-4ec5-8603-79947bbfcc58}, !- Handle
+  Node 2,                                 !- Name
+  {a02aefc3-7789-4f98-a2ef-f775f78312c5}, !- Inlet Port
+  {42394527-2565-482a-a507-a0030deb178c}; !- Outlet Port
+
+OS:Connection,
+  {a02aefc3-7789-4f98-a2ef-f775f78312c5}, !- Handle
+  {6c96ec1c-dd48-4d27-bccc-5b25bcf226d9}, !- Source Object
+  2,                                      !- Outlet Port
+  {43a5c89b-5a12-4ec5-8603-79947bbfcc58}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {42394527-2565-482a-a507-a0030deb178c}, !- Handle
+  {43a5c89b-5a12-4ec5-8603-79947bbfcc58}, !- Source Object
+  3,                                      !- Outlet Port
+  {b601a766-d30b-4b47-8b1b-64d3825795e3}, !- Target Object
+  3;                                      !- Inlet Port
+
+OS:Node,
+  {4936d6ec-e9f6-409f-8444-629905e9760f}, !- Handle
+  Node 3,                                 !- Name
+  {200afdca-20a8-47c1-9fbe-d94c32623999}, !- Inlet Port
+  {5126abec-215a-4ab1-959e-3546ea32fcfd}; !- Outlet Port
+
+OS:Connection,
+  {5126abec-215a-4ab1-959e-3546ea32fcfd}, !- Handle
+  {4936d6ec-e9f6-409f-8444-629905e9760f}, !- Source Object
+  3,                                      !- Outlet Port
+  {52fd5da0-1d5f-4129-bb61-4a4f9b678b6f}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {200afdca-20a8-47c1-9fbe-d94c32623999}, !- Handle
+  {b601a766-d30b-4b47-8b1b-64d3825795e3}, !- Source Object
+  4,                                      !- Outlet Port
+  {4936d6ec-e9f6-409f-8444-629905e9760f}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Schedule:Ruleset,
+  {343378a9-12c9-413e-9abf-b973b53d5f3d}, !- Handle
+  Heating Setpoint,                       !- Name
+  {e9f6e555-0ef8-44c2-87be-6ff813a47b5a}, !- Schedule Type Limits Name
+  {bf3568f5-a7a8-44c8-91a9-d5eaeb9dd4d5}; !- Default Day Schedule Name
+
+OS:Schedule:Day,
+  {bf3568f5-a7a8-44c8-91a9-d5eaeb9dd4d5}, !- Handle
+  Schedule Day 1,                         !- Name
+  {e9f6e555-0ef8-44c2-87be-6ff813a47b5a}, !- Schedule Type Limits Name
+  ,                                       !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  21;                                     !- Value Until Time 1
+
+OS:Schedule:Ruleset,
+  {a22c0d8e-4acb-46ba-9997-135227ef7040}, !- Handle
+  Cooling Setpoint,                       !- Name
+  {e9f6e555-0ef8-44c2-87be-6ff813a47b5a}, !- Schedule Type Limits Name
+  {ece05f3c-add2-4592-a3df-0f4d15b51506}; !- Default Day Schedule Name
+
+OS:Schedule:Day,
+  {ece05f3c-add2-4592-a3df-0f4d15b51506}, !- Handle
+  Schedule Day 2,                         !- Name
+  {e9f6e555-0ef8-44c2-87be-6ff813a47b5a}, !- Schedule Type Limits Name
+  ,                                       !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  24;                                     !- Value Until Time 1
+
+OS:ThermostatSetpoint:DualSetpoint,
+  {98edb81c-148d-4839-8452-1cf4bd9778d6}, !- Handle
+  Thermostat Setpoint Dual Setpoint 1,    !- Name
+  {343378a9-12c9-413e-9abf-b973b53d5f3d}, !- Heating Setpoint Temperature Schedule Name
+  {a22c0d8e-4acb-46ba-9997-135227ef7040}; !- Cooling Setpoint Temperature Schedule Name
+
+OS:ScheduleTypeLimits,
+  {e9f6e555-0ef8-44c2-87be-6ff813a47b5a}, !- Handle
+  Temperature,                            !- Name
+  ,                                       !- Lower Limit Value
+  ,                                       !- Upper Limit Value
+  Continuous,                             !- Numeric Type
+  Temperature;                            !- Unit Type
+
